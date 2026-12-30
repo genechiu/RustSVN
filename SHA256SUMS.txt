@@ -1,0 +1,1 @@
+7bc1d31cbb40b5f146dbef2f642ae746592d99f73877afea458927454b2a06a4  RustSVN-0.3.0-windows-x64.zip
