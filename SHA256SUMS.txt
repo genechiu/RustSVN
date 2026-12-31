@@ -1,3 +1,3 @@
-74d1bc1f358d77fc9249ca0ab5f57570f2d414171683f15eb03b03ef9d9e1f68  RustSVN-0.3.1-windows-x64.zip
-b25ecc4e021ec292e11c86af705e8b83b606c27416b6b733fbdb185b29a2daff  RustSVN-0.3.1-win11-menu-1.msix
-098105fb36bb12635a3462b1a8d53dbc39d1973d62d9137fd450fac0a0279891  RustSVN-0.3.1-windows-x64-setup.exe
+92968b679e1a49a5f454dd594d983cfabcfc42d157aa0c081638a2df582c7abb  RustSVN-0.3.2-windows-x64.zip
+dbe2f91beaa9d265c22c0158790f504df1665d6d3aaaefe5d1521aa96e8c0410  RustSVN-0.3.2-win11-menu-1.msix
+3c72f86ffd7479747c8c8d769a0500ae1e6dbaf5568f32e14c9c3868533de19a  RustSVN-0.3.2-windows-x64-setup.exe

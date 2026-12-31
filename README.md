@@ -1,6 +1,18 @@
-# RustSVN 0.3.1 · Windows x64
+# RustSVN 0.3.2 · Windows x64
 
-[下载安装程序](https://github.com/genechiu/RustSVN/releases/download/v0.3.1/RustSVN-0.3.1-windows-x64-setup.exe) · [下载解压版](https://github.com/genechiu/RustSVN/releases/download/v0.3.1/RustSVN-0.3.1-windows-x64.zip) · [校验文件](https://github.com/genechiu/RustSVN/releases/download/v0.3.1/SHA256SUMS.txt)
+[下载安装程序](https://github.com/genechiu/RustSVN/releases/download/v0.3.2/RustSVN-0.3.2-windows-x64-setup.exe) · [下载解压版](https://github.com/genechiu/RustSVN/releases/download/v0.3.2/RustSVN-0.3.2-windows-x64.zip) · [校验文件](https://github.com/genechiu/RustSVN/releases/download/v0.3.2/SHA256SUMS.txt)
+
+## 0.3.2 有哪些变化
+
+- **工作副本识别和右键菜单**　菜单自带 SQLite，修复部分 Windows 电脑在已有工作副本上缺少「SVN 更新…」和「SVN 提交…」的情况。升级安装时保留右键集成，菜单会独立分组。原有工作副本可以继续使用，无需重新检出。
+- **检查修改和解决冲突**　右键菜单恢复「检查修改…」和「解决冲突…」，移除重复的快速更新入口。更新完成后若有冲突，直接点「AI 智能合并…」可查看本次冲突，也可手动编辑。
+- **远程复制**　在版本库浏览器中点击「远程复制…」或右键选中项，也可在工作副本的右键菜单中选择此命令。核对来源修订、目标地址和说明后确认，复制会产生一次仓库提交。未提交的本地改动不会带入。修改浏览器地址后按回车即可跳转。
+
+## AI 智能合并
+
+使用 AI 前需自行安装并登录 Codex CLI 或 Cursor Agent CLI。手动分析时可先检查将发送给所选助手的冲突内容，再决定是否发送。请遵守项目的数据使用要求，分析可能消耗账户额度。应用方案前需要确认，解决冲突后仍需自行提交。
+
+自动分析默认关闭。在「RustSVN → 设置… → AI 设置…」启用后，授权覆盖当前 Windows 用户所有工作副本和分支，包括以后检出的项目。符合条件的新冲突会自动发给所选助手。可在同处撤销。只想逐次确认时，请保持关闭。
 
 ## 首次运行
 
