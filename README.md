@@ -1,27 +1,37 @@
-# RustSVN 0.3.0 · Windows x64
+# RustSVN 0.3.1 · Windows x64
 
-[下载本版](https://github.com/genechiu/RustSVN/releases/tag/v0.3.0) · [查看所有版本](https://github.com/genechiu/RustSVN/releases)
+[下载安装程序](https://github.com/genechiu/RustSVN/releases/download/v0.3.1/RustSVN-0.3.1-windows-x64-setup.exe) · [下载解压版](https://github.com/genechiu/RustSVN/releases/download/v0.3.1/RustSVN-0.3.1-windows-x64.zip) · [校验文件](https://github.com/genechiu/RustSVN/releases/download/v0.3.1/SHA256SUMS.txt)
 
 ## 首次运行
 
-1. 下载 `RustSVN-0.3.0-windows-x64.zip` 和 `SHA256SUMS.txt`。在 PowerShell 中运行 `Get-FileHash .\RustSVN-0.3.0-windows-x64.zip -Algorithm SHA256`，核对结果与清单一致。请完整解压到一个新目录，保留子目录、许可文件和内部清单。
-2. 准备 [TortoiseSVN](https://tortoisesvn.net/downloads.html) **1.15.0 x64** 的标准安装。首次使用时，进入解压后的 `RustSVN` 目录，在管理员终端运行 `.\rustsvn-cli.exe install-runtime`。这一步从本机的 `Program Files\TortoiseSVN\bin` 校验并导入指定的 12 个 DLL，保存到 `Program Files\RustSVN\svn115\runtime`。已装好相同运行库的电脑可跳过。安装不改 PATH，不改 TortoiseSVN，也不复制命令行工具。组件缺失、版本不同或校验失败时请保留原文件并核对安装。
-3. 在普通终端运行 `.\rustsvn-cli.exe engine`。正常结果包含 `"libraryOnly": true` 和 `"version": "1.15.0"`。若曾设置过用于对照的 `RUSTSVN_BIN`，请先检查该设置。不要把密码写入命令行或仓库地址。
-4. 双击 `RustSVN.exe`。管理窗口使用 Microsoft Edge WebView2 Runtime，提交、更新和检出窗口使用 Win32。本地历史、远程覆盖、远程合并和操作记录使用随包提供的 GPUI 客户端 `rustsvn-next.exe`。
+首次使用建议选安装程序。它已包含 SVN 引擎和右键菜单，无需另外安装 MSIX。**从 0.3.0 解压版升级时**，如果启用过右键菜单，请先在旧版的「设置 → 资源管理器右键菜单」移除原注册，退出旧程序，再运行安装程序。工作副本可以继续使用。
+
+从 [RustSVN 发行页](https://github.com/genechiu/RustSVN/releases)获取程序时，请同时下载同版的 `SHA256SUMS.txt`。运行 `Get-FileHash .\文件名 -Algorithm SHA256`，与对应条目核对。仅从可信来源获取整个程序包。
+
+- **安装版**　运行以 `-windows-x64-setup.exe` 结尾的安装器，确认管理员权限。默认安装到 `Program Files\RustSVN`，勾选「集成到资源管理器右键菜单」。菜单面向本次安装所用的 Windows 用户。首次安装若系统无法启用 Windows 11 首屏菜单，请在「显示更多选项」中查看经典菜单。已有独立菜单或本机预览时，安装器会提示保留原有注册。
+- **解压版**　完整解压以 `-windows-x64.zip` 结尾的压缩包，保留所有子目录。在本地固定磁盘上运行 `RustSVN.exe`。可在「设置 → 资源管理器右键菜单」预览并启用菜单。
+
+这两种方式都随附 Apache Subversion 1.15.0，无需安装 TortoiseSVN 或另行导入运行库。在程序目录运行 `.\rustsvn-cli.exe engine` 可检查实际组件路径、`libraryOnly` 和版本。若校验失败，请重新运行安装器修复，或重新完整解压可信程序包。请勿单独替换 DLL。
+
+本版安装程序和菜单包未使用发布者证书签名。请从上述发行页下载并核对文件。单位电脑如有软件安装限制，请遵循本机管理策略。
+
+管理窗口使用 Microsoft Edge WebView2 Runtime，提交、更新和检出窗口使用 Win32。本地历史、远程覆盖、远程合并和操作记录使用随包提供的 GPUI 客户端。
 
 ## 常用操作
 
 - 新用户可先在空目录检出，已有工作副本可按 Ctrl+O 打开。检出时可选稀疏范围以及按需获取原始副本。
-- 右键菜单可在「设置 → 资源管理器右键菜单」预览并启用。普通目录可检出，工作副本可提交和更新。应用菜单设置后重新右键查看。解压不会自动安装扩展。
+- 右键选择「SVN 更新」会按工作副本当前深度直接更新到 HEAD。需要手动选择修订或调整范围时，请使用「更新至指定版本」。遇到身份验证问题或冲突时，请按照进度窗口的提示处理。
 - 本地提交只记录到本机。在指定工作副本启用本地历史后，可比较检查点和预览恢复范围。
 - 远程覆盖请先核对来源、目标、修订和路径。远程合并需要独立的目标工作副本。先看预演结果，再决定是否提交。提交结果不确定时先查「操作记录」与仓库日志，避免重复发送。
 
-## 检查更新
+## 客户端升级和卸载
 
-从主窗口左下角点击版本号，或在「操作记录」右上角打开版本信息。选择「检查更新」后可查看新版摘要。只有点击「前往发布页」才会打开浏览器。客户端不会自行下载和安装。
+从主窗口左下角点击版本号，或在「操作记录」右上角打开版本信息。选择「检查更新」后可查看新版摘要。点击「前往发布页」后自行下载并核对程序包。请先等待正在进行的操作结束。
 
-升级前等待正在进行的操作结束。把新包解压到单独目录，保留设置、本地历史和工作副本。打开新程序核对版本。使用解压版菜单时请从新目录重新应用菜单设置。另行安装的 Windows 11 本机测试菜单需要单独更新，公开 ZIP 不含未签名的 MSIX。
+安装版运行新版安装器，默认复用原安装目录和菜单选择，同步替换客户端与 SVN 运行库。如提示文件被占用，请关闭对应窗口后重试。要卸载，可在 Windows「已安装的应用」中选择 RustSVN。设置、本地历史和工作副本会保留。
+
+解压版请先退出旧程序，将新 ZIP 完整解压到独立目录，验证后从新目录重新应用菜单设置。安装器不会搜索并覆盖散放在磁盘上的解压版。
 
 ## 随附文件
 
-`SHA256SUMS.txt` 用于核对解压后的文件。第三方组件说明见 `THIRD_PARTY.txt`。Scintilla 5.7.0 的版权和许可见 `License.txt`，请与 DLL 一起保留。
+`SHA256SUMS.txt` 用于核对解压后的程序文件。第三方组件说明见 `THIRD_PARTY.txt`。Scintilla 的版权和许可见 `License.txt`。SVN 运行库的来源、组件摘要和许可见 `runtime\NOTICE.txt`。请保留这些文件。
