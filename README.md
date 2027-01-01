@@ -1,6 +1,11 @@
-# RustSVN 0.3.3 · Windows x64
+# RustSVN 0.3.4 · Windows x64
 
-[下载安装程序](https://github.com/genechiu/RustSVN/releases/download/v0.3.3/RustSVN-0.3.3-windows-x64-setup.exe) · [下载解压版](https://github.com/genechiu/RustSVN/releases/download/v0.3.3/RustSVN-0.3.3-windows-x64.zip) · [校验文件](https://github.com/genechiu/RustSVN/releases/download/v0.3.3/SHA256SUMS.txt)
+[下载安装程序](https://github.com/genechiu/RustSVN/releases/download/v0.3.4/RustSVN-0.3.4-windows-x64-setup.exe) · [下载解压版](https://github.com/genechiu/RustSVN/releases/download/v0.3.4/RustSVN-0.3.4-windows-x64.zip) · [校验文件](https://github.com/genechiu/RustSVN/releases/download/v0.3.4/SHA256SUMS.txt)
+
+## 0.3.4 有哪些变化
+
+- 修复资源管理器经典右键菜单中「SVN 更新…」误打开提交窗口，以及「SVN 提交…」点击后没有反应的问题。此前在选中文件或文件夹后可能遇到这两种情况。
+- 「SVN 更新…」会直接更新所选工作副本路径。「SVN 提交…」会先打开提交窗口，核对文件和说明并确认后才会提交。
 
 ## 0.3.3 有哪些变化
 
@@ -44,7 +49,7 @@
 
 ## 客户端升级和卸载
 
-**从 0.3.2 升级**时，请直接下载本页顶部的安装程序。也可以在主窗口左下角点击版本号，选择「检查更新」后前往发布页。等待正在进行的操作结束，关闭 RustSVN 窗口，运行新版安装程序并保留右键集成。升级后在文件夹空白处右键，选择「RustSVN → 设置…」，确认底部显示 0.3.3。
+**从旧版升级**时，请下载本页顶部的安装程序。等待正在进行的操作结束，关闭 RustSVN 窗口，沿用原安装目录并保留右键集成。升级后在文件夹空白处右键，选择「RustSVN → 设置…」，确认底部显示 0.3.4。
 
 **从 0.3.3 开始**可以在「设置」窗口检查并下载新版。下载过程可取消，完成后点击「打开下载文件夹」。已有的同名文件会保留。主窗口和「操作记录」中的版本入口仍可使用。
 
